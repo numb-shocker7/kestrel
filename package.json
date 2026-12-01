@@ -1,0 +1,15 @@
+{
+  "name": "kestrel",
+  "version": "1.0.0",
+  "description": "A chess engine and board UI in plain JavaScript: 0x88 move generation, alpha-beta search, UCI",
+  "type": "module",
+  "bin": { "kestrel": "bin/kestrel.js" },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "serve": "python3 -m http.server 8080",
+    "play": "node bin/kestrel.js"
+  },
+  "keywords": ["chess", "chess-engine", "uci", "alpha-beta", "perft"],
+  "license": "MIT",
+  "author": "Omer Almasharraf"
+}

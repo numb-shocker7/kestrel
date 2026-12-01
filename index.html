@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>kestrel · a chess engine written from scratch</title>
+<link rel="stylesheet" href="src/style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>kestrel</h1>
+      <p>a chess engine in plain JavaScript: 0x88 move generation, alpha-beta with a transposition table, and a UCI mode</p>
+    </div>
+    <div class="actions">
+      <button id="new" class="primary" type="button">New game</button>
+      <button id="undo" type="button">Undo</button>
+      <button id="flip" type="button">Flip</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="board-wrap">
+      <div id="board" class="board" role="grid" aria-label="chess board"></div>
+      <p id="status" class="status">White to move</p>
+    </div>
+
+    <aside class="panel">
+      <div class="eval">
+        <div class="bar"><span id="evalFill"></span></div>
+        <div class="eval-text">
+          <strong id="evalScore">0.00</strong>
+          <small>white advantage</small>
+        </div>
+      </div>
+
+      <label>Play as
+        <select id="side">
+          <option value="white" selected>White</option>
+          <option value="black">Black</option>
+        </select>
+      </label>
+      <label>Engine depth
+        <select id="depth">
+          <option value="4">4 (fast)</option>
+          <option value="6" selected>6</option>
+          <option value="8">8 (slower)</option>
+        </select>
+      </label>
+
+      <p id="engineInfo" class="info">engine idle</p>
+      <ol id="moves" class="moves"></ol>
+      <p id="fen" class="fen"></p>
+    </aside>
+  </main>
+
+  <footer>
+    <p>Every move is checked for legality by making it and asking whether the king is attacked, which is why the perft numbers in the tests match the published ones exactly. The engine speaks UCI: <code>node bin/kestrel.js</code> and point your GUI at it.</p>
+  </footer>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
